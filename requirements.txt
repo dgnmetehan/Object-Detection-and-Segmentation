@@ -9,3 +9,5 @@ Pillow==11.2.1
 matplotlib==3.10.3
 pandas==2.2.3
 pyarrow==20.0.0
+
+transformers==4.51.3

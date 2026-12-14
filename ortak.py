@@ -1,4 +1,4 @@
-﻿"""Ortak görüntü, model yükleme, çıkarım ve görselleştirme; kapanış ekranı."""
+"""Ortak görüntü, model yükleme, çıkarım ve görselleştirme; kapanış ekranı."""
 from pathlib import Path
 from functools import lru_cache
 from io import BytesIO
@@ -570,10 +570,12 @@ def show_recorded(st, rgb, segmentation=False):
 
 def render(st, rgb, device):
     lesson_header(st, 'KARŞILAŞTIRMA', 'Aynı görselde farklı modeller', '3, 36, 42, 67')
-    mode = st.radio('Karşılaştırma türü', ['YOLO · Tespit', 'YOLO · Segmentasyon', 'Dört yöntem'],
+    mode = st.radio('Karşılaştırma türü', ['Dört temel görev', 'Üç segmentasyon türü', 'Üç temel görev', 'YOLO · Tespit', 'YOLO · Segmentasyon', 'Klasik yöntem dahil'],
                     horizontal=True, label_visibility='collapsed', key=control_key('compare_mode'))
-    if mode == 'Dört yöntem':
-        render_methods(st, rgb, device)
+    if mode in ('Dört temel görev', 'Üç segmentasyon türü'):
+        render_panoptic_comparison(st, rgb, device, mode == 'Dört temel görev')
+    elif mode in ('Üç temel görev', 'Klasik yöntem dahil'):
+        render_methods(st, rgb, device, include_otsu=mode == 'Klasik yöntem dahil')
     else:
         render_yolo_comparison(st, rgb, device, segment=mode == 'YOLO · Segmentasyon')
 
@@ -636,7 +638,7 @@ for model in yolo_models(segment={segment}):
     print(sonuc['model'], len(sonuc['boxes']), counts_text(sonuc['classes']))""")
 
 
-def render_methods(st, rgb, device):
+def render_methods(st, rgb, device, include_otsu=False):
     outside = sorted(set(st.session_state.example_classes) - COCO_TO_VOC.keys())
     if outside:
         st.markdown(f'**{COCO_TR[outside[0]].capitalize()}** hangi modellerin sınıf listesinde var? Tahminleri karşılaştırın.')
@@ -651,18 +653,19 @@ def render_methods(st, rgb, device):
     det = yolo_result(st, rgb, device, conf, iou, detector)
     sem = predict(st, 'semantic', sig, lambda: semantic_predict(rgb, device))
     seg = yolo_result(st, rgb, device, conf, iou, segmenter, segment=True)
-    start = time.perf_counter()
-    _, threshold, binary = otsu_segment(rgb)
-    elapsed = (time.perf_counter()-start)*1000
-
-    panels = []
+    panels = [('Orijinal görüntü', rgb)]
     rows = []
+    if include_otsu:
+        start = time.perf_counter()
+        _, threshold, binary = otsu_segment(rgb)
+        elapsed = (time.perf_counter()-start)*1000
     if det is not None:
         picture = box_plot_rgb(rgb, det['boxes'], det['names'], det['scores'])
         panels.append((f"{det['model']} · {len(det['boxes'])} kutu", picture))
         rows.append((det['model'], prediction_summary(det), det['elapsed']))
-    panels.append((f'Otsu · Parlaklık eşiği {threshold:.0f}', binary))
-    rows.append(('Otsu', 'İkili parlaklık maskesi', elapsed))
+    if include_otsu:
+        panels.append((f'Otsu · Parlaklık eşiği {threshold:.0f}', binary))
+        rows.append(('Otsu', 'İkili parlaklık maskesi', elapsed))
     if sem is not None:
         labels = sem['labels']
         names = [VOC_TR[i] for i in np.unique(labels) if i]
@@ -694,7 +697,7 @@ def render_methods(st, rgb, device):
         else:
             st.write(f"DeepLabv3 her piksele bir sınıf atar. {seg['model']} yalnızca eşiği geçen nesnelere maske verir.")
     st.caption('Güven ve NMS iki YOLO modelini etkiler. Opaklık yalnızca maskelerin görünümünü değiştirir. '
-               'Otsu parlaklığa bakar, nesnelerin adını bilmez.')
+               + ('Otsu parlaklığa bakar, nesnelerin adını bilmez.' if include_otsu else ''))
     scope(st, 'compare')
     yolo_guide(st, masks=True)
     with st.expander('Girdi, tahminler ve işlem süreleri'):
@@ -707,7 +710,29 @@ def render_methods(st, rgb, device):
     show_code(st, f"""# Ortak girdi, RGB biçiminde bir NumPy dizisidir.
 conf, iou = {conf}, {iou}
 boxes = yolo_predict(rgb, device, conf, iou, model={detector!r})
-gray, threshold, binary = otsu_segment(rgb)
+{('gray, threshold, binary = otsu_segment(rgb)' if include_otsu else '')}
 semantic = semantic_predict(rgb, device)
 instances = yolo_predict(rgb, device, conf, iou, segment=True, model={segmenter!r})""")
 
+
+
+def render_panoptic_comparison(st, rgb, device, detection=True):
+    import panoptic as P
+    st.caption('**Amaç:** Görevlerin çıktılarını karşılaştır. **Dene:** Aynı görüntüyü değiştir. **Öğren:** Kutu, sınıf maskesi, nesne maskesi ve panoptic harita farklı çıktılardır.')
+    sig = image_key(rgb), device
+    alpha = st.slider('Maske opaklığı', 0., 1., .55, .05, key=control_key('pan_compare_alpha'))
+    st.image(rgb, caption='Ortak girdi', width=220)
+    panels = []
+    if detection:
+        det = yolo_result(st,rgb,device,.25,.7,'YOLO11n')
+        if det is not None: panels.append(('Object Detection · YOLO11n',box_plot_rgb(rgb,det['boxes'],det['names'],det['scores'])))
+    sem = predict(st,'semantic',sig,lambda:semantic_predict(rgb,device))
+    if sem is not None: panels.append(('Semantic · DeepLabv3',semantic_overlay(rgb,sem['labels'],alpha)))
+    seg = yolo_result(st,rgb,device,.25,.7,'YOLO11n',segment=True)
+    if seg is not None:
+        ids,_,colors,_ = instance_maps(seg)
+        panels.append(('Instance · YOLO11n-seg',overlay(rgb,colors,ids>0,alpha)))
+    pan = predict(st,'panoptic',(*sig,.5),lambda:P.predict(rgb,device,.5))
+    if pan is not None: panels.append(('Panoptic · Mask2Former',P.picture(rgb,pan,alpha)))
+    if panels: show_images(st,panels,'pan_compare')
+    st.caption('Modeller farklı sınıf sözlükleri ve eğitim verileri kullanabilir. Bu bir görev karşılaştırmasıdır, başarı sıralaması değildir.')

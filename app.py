@@ -10,6 +10,7 @@ import numpy as np
 import cv2
 import torch
 import unet
+import panoptic
 
 C=importlib.import_module('ortak')
 E=importlib.import_module('tespit')
@@ -202,12 +203,17 @@ def ui():
     C.configure_plots()
     st.html(C.ROOT / 'sunum.css')
     st.sidebar.html(f'<div class="brand"><span>YZM521</span>{TITLE}</div>')
-    page = st.sidebar.radio('Bölüm', ['Nesne Tespiti', 'Segmentasyon', 'Karşılaştırma'], key='main_page')
+    page = st.sidebar.radio('Bölüm', ['Nesne Tespiti', 'Segmentasyon', 'Karşılaştırma', 'Ek öğretici deneyler'], key='main_page')
     choice = None
     if page == 'Nesne Tespiti':
-        choice = st.sidebar.selectbox('Deney', list(E.EXPERIMENTS), index=2, key='detection_experiment')
+        keys = list(E.EXPERIMENTS)
+        choice = st.sidebar.selectbox('Deney', [keys[i] for i in (2,0,1,3,4)], key='detection_v2')
     elif page == 'Segmentasyon':
-        choice = st.sidebar.selectbox('Deney', list(M.EXPERIMENTS), index=4, key='segmentation_experiment')
+        keys = list(M.EXPERIMENTS)
+        choice = st.sidebar.selectbox('Deney', [keys[i] for i in (4,5,7,3,6)], key='segmentation_v2')
+    elif page == 'Ek öğretici deneyler':
+        choice = st.sidebar.selectbox('Deney', list(M.EXPERIMENTS)[:3], key='extras_v2')
+        st.sidebar.caption('Destekleyici deneyler: model mimarilerini anlamak için, isteğe bağlı.')
     st.sidebar.button('Varsayılan ayarlara dön', icon=':material/restart_alt:', key='reset_controls',
                       use_container_width=True, on_click=reset_controls,
                       help='Açık bölüm ve deney korunur. Deney ayarları, ortak görsel ve donanım ilk değerlerine döner.')
@@ -232,7 +238,7 @@ def ui():
     try:
         if page == 'Nesne Tespiti':
             E.render(st, rgb, device, choice)
-        elif page == 'Segmentasyon':
+        elif page in ('Segmentasyon', 'Ek öğretici deneyler'):
             M.render(st, rgb, device, choice)
         else:
             C.render(st, rgb, device)
@@ -244,6 +250,12 @@ def ui():
 if __name__=='__main__':
     C.configure_threads()
     if '--prepare' in sys.argv: sys.exit(0 if C.prepare_assets() else 1)
+    elif '--prepare-panoptic' in sys.argv: panoptic.prepare()
+    elif '--smoke-panoptic' in sys.argv:
+        rgb = C.read_rgb(C.ASSETS / 'bus.jpg')
+        ids, rows = panoptic.predict(rgb, C.auto_device())
+        assert ids.shape == rgb.shape[:2] and rows
+        print('PASS: real panoptic inference', len(rows))
     elif '--check' in sys.argv or '--smoke' in sys.argv: checks(smoke='--smoke' in sys.argv)
     else:
         try: ui()

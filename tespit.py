@@ -371,6 +371,8 @@ EXPERIMENTS = {
 def render(st, rgb, device, choice):
     experiment, title, slides = EXPERIMENTS[choice]
     C.lesson_header(st, 'NESNE TESPİTİ', title, slides)
+    goal, action, takeaway = {'E1': ('Kutu örtüşmesini ölç', 'Konumu değiştir', 'IoU konum ve boyuta bağlıdır.'), 'E2': ('Tekrarlanan kutuları ele', 'NMS eşiğini değiştir', 'Düşük eşik daha agresif eleme yapar.'), 'E3': ('Gerçek model çıktısını oku', 'Güven eşiğini değiştir', 'Kutu, sınıf ve güven farklı bilgilerdir.'), 'E4': ('Eşik etkisini karşılaştır', 'Güveni değiştir', 'Daha az kutu daha yüksek doğruluk demek değildir.'), 'E5': ('Tahmin başarısını ölç', 'Güven eşiğini değiştir', 'Precision ve recall arasındaki ilişkiyi izle.')}[choice[:2]]
+    st.caption(f'**Amaç:** {goal} · **Dene:** {action} · **Öğren:** {takeaway}')
     if experiment is experiment_yolo:
         experiment(st, rgb, device, compare=choice.startswith('E4'))
     else:

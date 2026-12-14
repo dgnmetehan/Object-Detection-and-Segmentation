@@ -41,4 +41,9 @@ weights/*.pt
 weights/*.pth
 
 # Keep pretrained educational U-Net
-!weights/unet_demo.pt
+!weights/unet_demo.ptweights/
+*.safetensors
+.venv/
+__pycache__/
+*.pt
+*.pth

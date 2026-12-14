@@ -1,4 +1,4 @@
-﻿"""Segmentasyon deneyleri: klasik yöntemler, FCN işlemleri, U-Net, DeepLab, YOLO ve metrikler."""
+"""Segmentasyon deneyleri: klasik yöntemler, FCN işlemleri, U-Net, DeepLab, YOLO ve metrikler."""
 import importlib
 import inspect
 import logging
@@ -625,6 +625,8 @@ def experiment_metrics(st,device):
     C.show_code(st,inspect.getsource(C.polygons_to_voc)+'\n'+inspect.getsource(multiclass_metrics))
 
 
+import panoptic
+
 EXPERIMENTS = {
     'M1 · Otsu ve K-means': (experiment_classic, 'Parlaklık ve renkle segmentasyon', '42'),
     'M2 · Kayan pencere': (experiment_sliding, 'Kayan pencere ve havuzlama', '43–46'),
@@ -633,12 +635,17 @@ EXPERIMENTS = {
     'M5 · DeepLabv3': (experiment_semantic, 'Anlamsal segmentasyon', '36–37, 41, 55–57'),
     'M6 · YOLO-seg': (experiment_instance, 'Örnek segmentasyonu', '38, 65–66'),
     'M7 · IoU, Dice ve mIoU': (experiment_metrics, 'Maskelerin örtüşmesi', '61–62'),
+    'M8 · Mask2Former': (panoptic.render, 'Panoptic Segmentation', '39–40'),
 }
 
 
 def render(st, rgb, device, choice):
     experiment, title, slides = EXPERIMENTS[choice]
     C.lesson_header(st, 'SEGMENTASYON', title, slides)
+    if experiment is panoptic.render:
+        return experiment(st, rgb, device)
+    goal, action, takeaway = {'M1': ('Klasik maskeleri incele', 'Eşiği ve k değerini değiştir', 'Renk kümeleri nesne sınıfı değildir.'), 'M2': ('Bağlam ve çözünürlüğü anla', 'Pencere, adım ve pooling değerini değiştir', 'Örtüşen hesaplar ve ayrıntı kaybı oluşur.'), 'M3': ('Çözünürlüğü artır', 'Çıktı boyutunu ve evrişim adımını değiştir', 'Boyutun geri gelmesi bilginin geri gelmesi değildir.'), 'M4': ('Encoder-decoder çıktısını incele', 'Maske eşiğini değiştir', 'Sentetik şekillerde öğrenilen maske değişir.'), 'M5': ('Piksel sınıflarını incele', 'Ortak görseli değiştir', 'Aynı sınıftaki nesneler aynı etiketi alır.'), 'M6': ('Nesne maskelerini incele', 'Güven eşiğini değiştir', 'Aynı sınıftaki nesneler ayrı maskeler alır.'), 'M7': ('Maske başarısını ölç', 'Tahmin maskesini kaydır', 'Örtüşme azaldıkça IoU ve Dice düşer.')}[choice[:2]]
+    st.caption(f'**Amaç:** {goal} · **Dene:** {action} · **Öğren:** {takeaway}')
     if experiment in (experiment_classic, experiment_sliding, experiment_upsampling):
         experiment(st, rgb)
     elif experiment in (experiment_unet, experiment_metrics):
