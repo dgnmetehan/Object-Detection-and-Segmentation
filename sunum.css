@@ -1,0 +1,180 @@
+/* Streamlit'te tarayıcının kayıtlı açık teması sunucudaki temayı geçersiz kılabilir. */
+:root {
+    --lab-bg: #000;
+    --lab-text: #fff;
+    --lab-surface: #171c24;
+    --lab-line: #65768d;
+    --lab-accent: #73f7da;
+}
+html, body, #root, .stApp, [data-testid="stHeader"], [data-testid="stAppViewContainer"],
+[data-testid="stMain"], [data-testid="stMainBlockContainer"], [data-testid="stSidebar"],
+[data-testid="stSidebarContent"], [data-testid="stSidebarHeader"], [data-testid="stSidebarUserContent"],
+[data-testid="stExpander"] details, [data-testid="stExpanderDetails"] {
+    background: var(--lab-bg) !important;
+    color: var(--lab-text) !important;
+}
+.stApp :is(h1,h2,h3,h4,h5,h6), .stApp .brand, .stApp .legend,
+.stApp [data-testid="stWidgetLabel"], .stApp [data-testid="stMetricLabel"],
+.stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stImageCaption"],
+.stApp [data-testid="stExpander"] summary, .stApp [data-testid="stExpanderToggleIcon"],
+.stApp [data-testid="stSliderTickBar"] > div, .stApp [data-testid="stTooltipIcon"],
+.stApp [data-testid="stBaseButton-headerNoPadding"] {
+    color: var(--lab-text) !important;
+}
+.stApp [data-testid="stMarkdownContainer"] a,
+.stApp [data-testid="stMetricValue"], .stApp [data-testid="stSliderThumbValue"],
+.st-key-main_page label:has(input:checked) [data-testid="stMarkdownContainer"] {
+    color: var(--lab-accent) !important;
+}
+.stApp [data-testid="stSliderThumbValue"] { font-size: 1.05rem; font-weight: 700; }
+.stApp [data-testid="stSliderTickBar"] > div { font-size: .95rem; font-weight: 550; }
+.stApp [data-testid="stMetricValue"] { font-weight: 700; }
+.stApp :is([data-testid="stTooltipIcon"], [data-testid="stCodeCopyButton"]) svg {
+    color: #dce9f8 !important;
+    stroke: #dce9f8 !important;
+    opacity: 1;
+}
+.stApp [data-baseweb="slider"] [role="slider"] { background: var(--lab-accent) !important; }
+.stApp [data-baseweb="radio"] > div:first-child {
+    background: var(--lab-surface) !important;
+    border-color: #aebbd0 !important;
+    box-shadow: inset 0 0 0 1px #aebbd0;
+}
+.stApp [data-baseweb="radio"]:has(input:checked) > div:first-child {
+    background: var(--lab-accent) !important;
+    border-color: var(--lab-accent) !important;
+    box-shadow: none;
+}
+.stApp [data-baseweb="radio"] > div:first-child > div { background: #000 !important; }
+
+/* Seçenek listesi, Streamlit'in ana uygulama kapsayıcısının dışında açılır. */
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"],
+[data-testid="stNumberInputContainer"], [data-testid="stNumberInputContainer"] button,
+[data-testid="stFileUploaderDropzone"], [data-testid="stBaseButton-secondary"],
+[data-baseweb="popover"] [role="listbox"], [data-testid="stSelectboxVirtualDropdown"],
+[role="option"], [data-testid="stExpander"] summary:hover {
+    background-color: var(--lab-surface) !important;
+    border-color: var(--lab-line) !important;
+    color: var(--lab-text) !important;
+}
+[data-baseweb="select"] :is(div,input,svg), [data-baseweb="input"] input,
+[data-testid="stNumberInputField"], [data-testid="stFileUploader"] :is(small,span),
+[role="option"] [data-testid="stMarkdownContainer"] {
+    color: var(--lab-text) !important;
+    -webkit-text-fill-color: var(--lab-text);
+}
+[role="option"]:hover, [role="option"][aria-selected="true"],
+[data-testid="stBaseButton-secondary"]:hover { background: #174e49 !important; }
+.stApp [data-testid="stBaseButton-primary"] {
+    background: var(--lab-accent) !important;
+    border-color: var(--lab-accent) !important;
+}
+.stApp [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"] {
+    color: #001713 !important;
+}
+.stApp [data-testid="stMarkdownContainer"] code {
+    background: #14242c;
+    color: #a3ffed;
+}
+/* Streamlit, tabloyu renkleri önceden belirlenmiş bir canvas üzerine çiziyor.
+   Yalnızca beyaz hücreli tabloları koyulaştır, fotoğraflara ve grafiklere dokunma. */
+.stDataFrameGlideDataEditor[style*="--gdg-bg-cell: #ffffff" i] {
+    filter: invert(1) hue-rotate(180deg) contrast(1.15);
+}
+.stApp [data-testid="stDataFrameResizable"] { border-color: var(--lab-line) !important; }
+.stApp [data-testid="stCode"] pre, .stApp [data-testid="stCode"] code {
+    background-color: #101318 !important;
+    color: var(--lab-text) !important;
+}
+.stApp [data-testid="stCode"] :is(.token, button) { color: #e2eaf6 !important; }
+.stApp [data-testid="stCode"] :is(.keyword,.operator,.builtin) { color: #cbb4ff !important; }
+.stApp [data-testid="stCode"] :is(.function,.number) { color: var(--lab-accent) !important; }
+.stApp [data-testid="stCode"] .string { color: #ffd599 !important; }
+.stApp [data-testid="stAlertContainer"] { background: #22252c !important; }
+
+/* Ortalı çalışma alanı. Tam ekran görseller ayrı açılır. */
+[data-testid="stMainBlockContainer"] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 49rem;
+    margin-inline: auto;
+    padding: 3.6rem 1.65rem 4rem;
+}
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] { gap: .8rem; }
+[data-testid="stSidebarHeader"] { padding-block: .35rem; }
+[data-testid="stSidebarUserContent"] { padding: .85rem 1.35rem 2rem; }
+[data-testid="stSidebar"] { border-right: 1px solid #263751; }
+[data-testid="stAppViewContainer"] { font-family: "Segoe UI", sans-serif; }
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li {
+    line-height: 1.46;
+    overflow-wrap: anywhere;
+}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p { font-size: 1.06rem; }
+[data-testid="stWidgetLabel"] p, [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    font-size: 1rem;
+    font-weight: 550;
+}
+[data-testid="stCaptionContainer"] { opacity: 1; }
+[data-testid="stCaptionContainer"] p, [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #E2EAF6;
+    font-size: 1rem;
+    font-weight: 500;
+}
+[data-testid="stMain"] [data-testid="stMetricValue"] { font-size: 1.8rem; }
+[data-testid="stMain"] [data-testid="stMetricLabel"] p { font-size: .96rem; }
+[data-testid="stExpander"] details { border-color: var(--lab-line); }
+[data-testid="stBaseButton-primary"] { color: #07191C; }
+.legend { display: flex; gap: .3rem 1.75rem; flex-wrap: wrap; font-weight: 600; }
+.legend b { font-size: 1.25rem; }
+.brand { font-size: 1.26rem; font-weight: 680; line-height: 1.25; text-wrap: balance; padding-bottom: 1.15rem; border-bottom: 1px solid #30415A; }
+.brand span, .chapter { color: #60E5D0; font-size: .88rem; font-weight: 700; letter-spacing: .09em; }
+.brand span { display: block; margin-bottom: .2rem; }
+.chapter { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
+.chapter span { color: #E2EAF6; font-weight: 600; letter-spacing: .02em; }
+[data-testid="stMain"] h1.lesson {
+    font: 700 clamp(1.68rem, 3.1vw, 2.12rem)/1.15 "Segoe UI", sans-serif;
+    margin: 0;
+    padding: .3rem 0 .1rem;
+    letter-spacing: -.025em;
+    color: #F6FAFF;
+}
+.st-key-main_page [role="radiogroup"] { gap: .23rem; }
+.st-key-main_page [role="radiogroup"] label {
+    width: 100%;
+    padding: .52rem .65rem;
+    margin: 0;
+    border-radius: .52rem;
+}
+.st-key-main_page [role="radiogroup"] label:has(input:checked) {
+    background-color: #193B43;
+    color: #81F4DF;
+}
+.st-key-main_page [role="radiogroup"] label:hover { background-color: #233B55; }
+.st-key-main_page [role="radiogroup"] label p { font-size: 1.08rem; }
+[data-testid="stMain"] [class*="st-key-panels_"] [data-testid="stImage"] img {
+    object-fit: contain;
+    max-height: clamp(15rem, 46vh, 27rem);
+    background-color: #101318;
+    border-radius: .45rem;
+}
+[data-testid="stMain"] [class*="st-key-panels_compare"] [data-testid="stImage"] img {
+    max-height: clamp(10rem, calc(50vh - 9.6rem), 23rem);
+}
+[data-testid="stMain"] [class*="st-key-panels_"] [data-testid="stVerticalBlock"] { gap: .3rem; }
+[data-testid="stMain"] [class*="st-key-panels_"] [data-testid="stDownloadButton"] p {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+}
+[data-testid="stMain"] [data-testid="stDownloadButton"] p { font-size: .92rem; }
+[data-testid="stMain"] [data-testid="stDownloadButton"] [kind="tertiary"] { color: #E5EEFC; min-height: 1.65rem; }
+[data-testid="stMain"] [data-testid="stDownloadButton"] [kind="tertiary"]:hover { color: #60E5D0; }
+@media (min-width: 761px) and (max-height: 820px) {
+    [data-testid="stHeader"] { height: 2.2rem; }
+    [data-testid="stMainBlockContainer"] { padding-top: 2.6rem; }
+    [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] { gap: .62rem; }
+}
+@media (max-width: 760px) {
+    [data-testid="stMainBlockContainer"] { padding: 3.7rem 1rem 3rem; }
+    [data-testid="stMain"] [data-testid="stMetricValue"] { font-size: 1.5rem; }
+}

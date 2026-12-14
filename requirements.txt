@@ -1,0 +1,11 @@
+# Python 3.11/3.12 x64. Install torch/torchvision from the official CPU/CUDA index first.
+torch==2.7.1
+torchvision==0.22.1
+streamlit==1.45.1
+ultralytics==8.4.238
+numpy==1.26.4
+opencv-python==4.11.0.86
+Pillow==11.2.1
+matplotlib==3.10.3
+pandas==2.2.3
+pyarrow==20.0.0
