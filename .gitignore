@@ -47,3 +47,8 @@ weights/*.pth
 __pycache__/
 *.pt
 *.pth
+
+/weights/
+*.safetensors
+.venv/
+__pycache__/
