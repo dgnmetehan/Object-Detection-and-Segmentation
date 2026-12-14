@@ -1,6 +1,7 @@
 ﻿# YZM521 · Nesne Tespiti ve Segmentasyon
 
 İstanbul Medeniyet Üniversitesi · Makine Öğrenmesi ve Bilgisayar Görmesi
+
 Erdi Karaboğa-Metehan Doğan
 ## 1 · Kurulum ve açılış (Windows)
 
