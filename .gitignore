@@ -37,18 +37,10 @@ weights/unet_local.pt
 # Office temporary files
 ~$*
 # Model weights
-weights/*.pt
-weights/*.pth
-
-# Keep pretrained educational U-Net
-!weights/unet_demo.ptweights/
-*.safetensors
-.venv/
-__pycache__/
 *.pt
 *.pth
-
-/weights/
 *.safetensors
-.venv/
-__pycache__/
+/weights/*
+
+# Bundle the educational U-Net used by the offline installation check.
+!/weights/unet_demo.pt
