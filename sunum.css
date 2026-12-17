@@ -129,8 +129,7 @@ html, body, #root, .stApp, [data-testid="stHeader"], [data-testid="stAppViewCont
 .brand { font-size: 1.26rem; font-weight: 680; line-height: 1.25; text-wrap: balance; padding-bottom: 1.15rem; border-bottom: 1px solid #30415A; }
 .brand span, .chapter { color: #60E5D0; font-size: .88rem; font-weight: 700; letter-spacing: .09em; }
 .brand span { display: block; margin-bottom: .2rem; }
-.chapter { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
-.chapter span { color: #E2EAF6; font-weight: 600; letter-spacing: .02em; }
+.brand .authors { margin-top: .35rem; font-size: .9rem; font-weight: 400; }
 [data-testid="stMain"] h1.lesson {
     font: 700 clamp(1.68rem, 3.1vw, 2.12rem)/1.15 "Segoe UI", sans-serif;
     margin: 0;

@@ -1,4 +1,5 @@
-# Python virtual environments
+
+# Virtual environments
 .venv/
 venv/
 env/
@@ -7,40 +8,49 @@ env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
 
-# Jupyter checkpoints
+# Model weights and Hugging Face cache
+/weights/*
+.cache/
+huggingface/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.ckpt
+*.bin
+*.engine
+*.tflite
+!/weights/unet_demo.pt
+
+# Training and experiment outputs
+runs/
+outputs/
+checkpoints/
+wandb/
+lightning_logs/
+
+# Jupyter and Colab
 .ipynb_checkpoints/
 
-# Logs and temporary files
-logs/
-*.log
-*.tmp
-
-# Secrets
+# Environment and secrets
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 
-# IDE settings
+# IDE
 .vscode/
 .idea/
 
-# Operating system files
+# Operating system
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Locally trained model
-weights/unet_local.pt
-
-# Office temporary files
+# Temporary files and logs
+*.log
+*.tmp
+*.temp
 ~$*
-# Model weights
-*.pt
-*.pth
-*.safetensors
-/weights/*
-
-# Bundle the educational U-Net used by the offline installation check.
-!/weights/unet_demo.pt

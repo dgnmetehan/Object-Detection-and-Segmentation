@@ -406,9 +406,8 @@ def image_key(rgb):
     return hashlib.sha256(str(rgb.shape).encode()+rgb.tobytes()).hexdigest()
 
 
-def lesson_header(st, section, title, slides):
-    # All three strings are fixed lesson text, never filenames or user input.
-    st.html(f'<div class="chapter">{section}<span>Slayt {slides}</span></div>'
+def lesson_header(st, section, title):
+    st.html(f'<div class="chapter">{section}</div>'
             f'<h1 class="lesson">{title}</h1>')
 
 
@@ -569,7 +568,7 @@ def show_recorded(st, rgb, segmentation=False):
 
 
 def render(st, rgb, device):
-    lesson_header(st, 'KARŞILAŞTIRMA', 'Aynı görselde farklı modeller', '3, 36, 42, 67')
+    lesson_header(st, 'KARŞILAŞTIRMA', 'Aynı görselde farklı modeller')
     mode = st.radio('Karşılaştırma türü', ['Dört temel görev', 'Üç segmentasyon türü', 'Üç temel görev', 'YOLO · Tespit', 'YOLO · Segmentasyon', 'Klasik yöntem dahil'],
                     horizontal=True, label_visibility='collapsed', key=control_key('compare_mode'))
     if mode in ('Dört temel görev', 'Üç segmentasyon türü'):

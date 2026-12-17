@@ -202,7 +202,8 @@ def ui():
     C.configure_threads()
     C.configure_plots()
     st.html(C.ROOT / 'sunum.css')
-    st.sidebar.html(f'<div class="brand"><span>YZM521</span>{TITLE}</div>')
+    st.sidebar.html(f'<div class="brand"><span>YZM521</span>{TITLE}'
+                    '<div class="authors">Erdi Karaboğa-Metehan Doğan</div></div>')
     page = st.sidebar.radio('Bölüm', ['Nesne Tespiti', 'Segmentasyon', 'Karşılaştırma', 'Ek öğretici deneyler'], key='main_page')
     choice = None
     if page == 'Nesne Tespiti':

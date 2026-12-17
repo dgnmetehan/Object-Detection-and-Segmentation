@@ -360,17 +360,17 @@ def experiment_pr(st):
 
 
 EXPERIMENTS = {
-    'E1 · Kutu ve IoU': (experiment_iou, 'Kutuların örtüşmesi', '7, 9'),
-    'E2 · NMS adımları': (experiment_nms, 'Yinelenen kutuları eleme', '28'),
-    'E3 · YOLO': (experiment_yolo, 'YOLO ile nesne tespiti', '6, 20–21'),
-    'E4 · Eşik karşılaştırması': (experiment_yolo, 'Eşikler hangi kutuları eliyor?', '28–29'),
-    'E5 · Kesinlik ve AP': (experiment_pr, 'Kesinlik, duyarlılık ve AP', '29–30'),
+    'E1 · Kutu ve IoU': (experiment_iou, 'Kutuların örtüşmesi'),
+    'E2 · NMS adımları': (experiment_nms, 'Yinelenen kutuları eleme'),
+    'E3 · YOLO': (experiment_yolo, 'YOLO ile nesne tespiti'),
+    'E4 · Eşik karşılaştırması': (experiment_yolo, 'Eşikler hangi kutuları eliyor?'),
+    'E5 · Kesinlik ve AP': (experiment_pr, 'Kesinlik, duyarlılık ve AP'),
 }
 
 
 def render(st, rgb, device, choice):
-    experiment, title, slides = EXPERIMENTS[choice]
-    C.lesson_header(st, 'NESNE TESPİTİ', title, slides)
+    experiment, title = EXPERIMENTS[choice]
+    C.lesson_header(st, 'NESNE TESPİTİ', title)
     goal, action, takeaway = {'E1': ('Kutu örtüşmesini ölç', 'Konumu değiştir', 'IoU konum ve boyuta bağlıdır.'), 'E2': ('Tekrarlanan kutuları ele', 'NMS eşiğini değiştir', 'Düşük eşik daha agresif eleme yapar.'), 'E3': ('Gerçek model çıktısını oku', 'Güven eşiğini değiştir', 'Kutu, sınıf ve güven farklı bilgilerdir.'), 'E4': ('Eşik etkisini karşılaştır', 'Güveni değiştir', 'Daha az kutu daha yüksek doğruluk demek değildir.'), 'E5': ('Tahmin başarısını ölç', 'Güven eşiğini değiştir', 'Precision ve recall arasındaki ilişkiyi izle.')}[choice[:2]]
     st.caption(f'**Amaç:** {goal} · **Dene:** {action} · **Öğren:** {takeaway}')
     if experiment is experiment_yolo:
