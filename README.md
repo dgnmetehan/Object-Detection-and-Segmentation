@@ -10,13 +10,6 @@ Erdi Karaboğa-Metehan Doğan
 3. İlk kurulum için internet bağlantısı varken **`kurulum.bat`** dosyasına çift tıklayın. Betik sanal ortamı ve bağımlılıkları kurar, eksik model ve veri dosyalarını indirir, ardından kontrolleri çalıştırır.
 4. **`baslat.bat`** dosyasına çift tıklayın. Tarayıcı otomatik açılmazsa [yerel uygulamayı](http://127.0.0.1:8501) açın. Sunucuyu kapatmak için terminalde Ctrl+C tuşlarına basın.
 
-Uygulama koyu temada, ortalanmış düzende **Nesne Tespiti → E3** ile açılır. Sol menüde **Nesne Tespiti**, **Segmentasyon** ve **Karşılaştırma** bulunur. İlk iki bölümde **Deney** listesinden başka bir çalışma seçebilirsiniz. Segmentasyon M5 ile açılır.
-
-- **Ortak görsel** listesinde _Otobüs ve yayalar_ ile COCO8-seg doğrulama kümesinden _Şemsiyeli kişi_, _Köpek_, _Atlar ve kalabalık_ ve _Filler ve insanlar_ örnekleri bulunur. **Kendi görselimi yükle** ile JPG, PNG veya WebP fotoğrafı seçebilirsiniz.
-- **E3, E4, M5, M6 ve Karşılaştırma** ekranları görseli veya tahmin ayarlarını değiştirdiğinizde otomatik güncellenir. Uygulama aynı girdiler için önbellekteki sonucu kullanır. Maske opaklığı yalnızca görünümü değiştirir.
-- **E1, E2 ve E5** sayısal örnekler, **M4** sentetik şekiller kullanır. **M7**’deki etiketli deney için fotoğrafı ve referans maskesini deney içinde seçip **DeepLabv3 tahminini referansla karşılaştır** düğmesine basın.
-- **Varsayılan ayarlara dön** açık bölüm ve deneyi korur. Deneyin ayarlarını sıfırlar, ortak görseli _Otobüs ve yayalar_ ve donanımı _Otomatik_ yapar. Yüklenen dosyaları ve önceki hesapları oturumdan temizler.
-- **Donanım ve dosyalar** bölümünde etkin cihazı ve eksik dosyaları kontrol edebilirsiniz. **Sonuçları yenile** önbellekteki sonuçları temizler.
 
 ### VS Code veya PowerShell ile elle kurulum
 
